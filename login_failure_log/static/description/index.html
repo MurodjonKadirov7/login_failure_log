@@ -1,0 +1,159 @@
+<section class="oe_container" style="padding:24px 16px 8px;">
+  <div style="text-align:center;margin-bottom:28px;">
+    <h1 style="font-size:40px;font-weight:800;color:#714B67;margin:0 0 10px;">Failed Login Log</h1>
+    <p style="font-size:19px;color:#4b5563;max-width:860px;margin:0 auto 18px;line-height:1.6;">
+      Someone cannot log in, or someone is guessing passwords? Odoo writes failed logins only to the server log,
+      which administrators usually cannot open. In Odoo 19 this module keeps every failed login in a list
+      inside Odoo: the login typed, why it failed, the IP address and the browser.
+    </p>
+    <div>
+      <span style="display:inline-block;background-color:#714B67;color:#ffffff;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Odoo 19</span><span style="display:inline-block;background-color:#714B67;color:#ffffff;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Free</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">depends: base</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Failed login log</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Login attempts</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Login history</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Brute force</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">IP address</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">Did you mean</span><span style="display:inline-block;background-color:#f3eef2;color:#714B67;padding:5px 12px;margin:4px;border-radius:20px;font-size:13px;">EN &middot; RU &middot; UZ</span>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-md-6" style="margin-bottom:16px;">
+      <div style="background-color:#fdf2f2;border:1px solid #f5c2c2;border-radius:12px;padding:22px;height:100%;">
+        <h3 style="margin:0 0 10px;color:#b42318;font-size:18px;">Without this module</h3>
+        <ul style="margin:0;padding-left:20px;line-height:1.8;color:#4b5563;">
+      <li>Failed logins only in the server log, out of the administrator&rsquo;s reach</li>
+      <li>&quot;My password does not work&quot;: no way to see what was actually typed</li>
+      <li>Password-guessing runs go unnoticed</li>
+      <li>A login typed short (<i>marta</i> instead of <i>marta.lopez</i>) looks like a forgotten password</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6" style="margin-bottom:16px;">
+      <div style="background-color:#effaf3;border:1px solid #b7e4c7;border-radius:12px;padding:22px;height:100%;">
+        <h3 style="margin:0 0 10px;color:#15803D;font-size:18px;">With Failed Login Log</h3>
+        <ul style="margin:0;padding-left:20px;line-height:1.8;color:#4b5563;">
+      <li>Every failed login in Settings, with date, IP address and browser</li>
+      <li>The reason: wrong password, no such login, archived user or blocked</li>
+      <li>Did you mean: the real login closest to what was typed</li>
+      <li>A Failed Log-ins button on every user form</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="text-align:center;font-size:30px;font-weight:700;margin:16px 0 20px;">Everything it does</h2>
+  <div class="row">
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Every failed login, one list</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">Settings &rarr; Users &amp; Companies &rarr; <b>Failed Log-ins</b>: date, login typed, user, reason and IP address. Browser and source (web or API) are optional columns.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Why it failed</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">Four clear reasons: <b>No such login</b>, <b>Wrong password</b>, <b>Archived user</b>, and <b>Too many attempts</b> when Odoo&rsquo;s own log-in cooldown refuses the IP address.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Did you mean</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">For a login that does not exist, the existing login it looks most like: a part of the login typed alone (<i>marta</i> &rarr; <i>marta.lopez</i>) or a typo (<i>tom.beker</i> &rarr; <i>tom.becker</i>).</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Brute force in sight</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">Attempts refused by the cooldown are marked red. A blocked IP retrying in a loop adds one row a minute, not thousands.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">On the user form</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">Administrators see a <b>Failed Log-ins</b> smart button on every user who had failed attempts. It opens that user&rsquo;s attempts.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Filters and grouping</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">Today, Last 7 days, and one filter per reason. Group by login typed, user, reason, IP address or day.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Cleans itself</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">A nightly job removes records older than 90 days. Change it with the system parameter <code>login_failure_log.retention_days</code>; 0 keeps everything.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Safe by design</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">The password typed is never stored. The journal is written in its own transaction, so a refused log-in is still recorded, and an error in the journal never breaks the log-in page.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:18px;">
+      <div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="color:#714B67;font-weight:700;font-size:17px;margin:0 0 8px;">Light and free</h4>
+        <p style="color:#4b5563;line-height:1.7;margin:0;">Depends only on <code>base</code>: works with any set of apps, Community or Enterprise. Free, LGPL-3. English, Russian and Uzbek.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background-color:#f7f5fa;border-radius:12px;padding:22px;margin:10px 0 28px;">
+    <h3 style="margin:0 0 8px;color:#714B67;font-size:19px;">Good to know</h3>
+    <p style="margin:0;color:#4b5563;line-height:1.8;">Odoo counts failed logins per IP address: after
+      <code>base.login_cooldown_after</code> failures (10 by default) it refuses that IP address for
+      <code>base.login_cooldown_duration</code> seconds (60). Behind a reverse proxy, run Odoo in proxy mode, otherwise
+      every attempt shows the proxy&rsquo;s address. Log-ins through the external XML-RPC API are recorded with the source
+      API and without an IP address.</p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:8px 16px;">
+  <h2 style="text-align:center;font-size:30px;font-weight:700;margin-bottom:28px;">See it in action</h2>
+  <div style="margin-bottom:40px;">
+    <h4 style="color:#714B67;font-weight:700;margin-bottom:6px;">Every failed login in one list</h4>
+    <p style="color:#4b5563;line-height:1.7;margin-bottom:14px;">A forgotten password, two short or mistyped logins with their Did you mean, an archived user, an API call, and a password-guessing run that Odoo blocked after 10 failures.</p>
+    <img src="screenshots/01-list.png" alt="Every failed login in one list" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;"/>
+  </div>
+  <div style="margin-bottom:40px;">
+    <h4 style="color:#714B67;font-weight:700;margin-bottom:6px;">Filters and grouping</h4>
+    <p style="color:#4b5563;line-height:1.7;margin-bottom:14px;">Today, Last 7 days, one filter per reason; group by login typed, user, reason, IP address or day.</p>
+    <img src="screenshots/02-filters.png" alt="Filters and grouping" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;"/>
+  </div>
+  <div style="margin-bottom:40px;">
+    <h4 style="color:#714B67;font-weight:700;margin-bottom:6px;">On the user form</h4>
+    <p style="color:#4b5563;line-height:1.7;margin-bottom:14px;">Administrators see a <b>Failed Log-ins</b> button on every user who had failed attempts.</p>
+    <img src="screenshots/03-user-form.png" alt="On the user form" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;"/>
+  </div>
+  <div style="margin-bottom:40px;">
+    <h4 style="color:#714B67;font-weight:700;margin-bottom:6px;">That user&rsquo;s attempts</h4>
+    <p style="color:#4b5563;line-height:1.7;margin-bottom:14px;">The button opens the attempts on that user. The optional Source and Browser columns tell a web form from an API call or a script.</p>
+    <img src="screenshots/04-user-failures.png" alt="That user&rsquo;s attempts" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;"/>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:8px 16px;">
+  <h2 style="text-align:center;font-size:30px;font-weight:700;margin-bottom:24px;">Technical details</h2>
+  <div style="overflow-x:auto;margin-bottom:32px;">
+    <table class="table" style="margin:0;">
+      <tbody>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:28%;"><b>Odoo version</b></td><td style="padding:12px 16px;">19.0, Community and Enterprise</td></tr>
+      <tr><td style="padding:12px 16px;width:28%;"><b>Depends on</b></td><td style="padding:12px 16px;"><code>base</code> only</td></tr>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:28%;"><b>Price</b></td><td style="padding:12px 16px;">Free</td></tr>
+      <tr><td style="padding:12px 16px;width:28%;"><b>Extends</b></td><td style="padding:12px 16px;"><code>res.users</code>: the standard log-in check is wrapped, and when it refuses, a journal row is written in its own transaction before the same refusal goes on. A <b>Failed Log-ins</b> smart button on the user form</td></tr>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:28%;"><b>New model</b></td><td style="padding:12px 16px;"><code>res.users.login.failure</code>, read-only, visible to Settings administrators</td></tr>
+      <tr><td style="padding:12px 16px;width:28%;"><b>Scheduled action</b></td><td style="padding:12px 16px;">Daily cleanup of records older than <code>login_failure_log.retention_days</code> (system parameter, 90 by default, 0 keeps everything)</td></tr>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:28%;"><b>Access</b></td><td style="padding:12px 16px;">Settings administrators (<code>base.group_system</code>): read and delete</td></tr>
+      <tr><td style="padding:12px 16px;width:28%;"><b>Languages</b></td><td style="padding:12px 16px;">English (source), Russian, Uzbek</td></tr>
+      <tr style="background-color:#f7f5fa;"><td style="padding:12px 16px;width:28%;"><b>Tests</b></td><td style="padding:12px 16px;">7 automated tests: wrong password, unknown login with Did you mean, archived user, a successful log-in is not recorded, a journal error never breaks the refusal, cleanup, the web log-in form over HTTP</td></tr>
+      <tr><td style="padding:12px 16px;width:28%;"><b>License</b></td><td style="padding:12px 16px;">LGPL-3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 style="text-align:center;font-size:30px;font-weight:700;margin-bottom:18px;">Setup</h2>
+  <ol style="max-width:860px;margin:0 auto 24px;line-height:1.9;color:#4b5563;">
+    <li>Install <b>Failed Login Log</b>. Nothing to configure.</li>
+    <li>As a Settings administrator, open <b>Settings &rarr; Users &amp; Companies &rarr; Failed Log-ins</b>.</li>
+    <li>Optional: keep records longer or shorter with the system parameter <code>login_failure_log.retention_days</code>
+      (Settings &rarr; Technical &rarr; System Parameters, developer mode).</li>
+  </ol>
+  <p style="text-align:center;color:#4b5563;margin:24px 0 8px;">
+    Questions or customization: <a href="mailto:info@todoo.uz" style="color:#714B67;">info@todoo.uz</a> &middot; <a href="https://todoo.uz" style="color:#714B67;">todoo.uz</a>
+  </p>
+</section>

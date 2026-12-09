@@ -1,0 +1,191 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* login_failure_log
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 08:38+0000\n"
+"PO-Revision-Date: 2026-12-04 08:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: login_failure_log
+#: model:ir.model.fields.selection,name:login_failure_log.selection__res_users_login_failure__source__api
+msgid "API"
+msgstr "API"
+
+#. module: login_failure_log
+#: model:ir.model.fields.selection,name:login_failure_log.selection__res_users_login_failure__reason__archived
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Archived user"
+msgstr "Arxivlangan foydalanuvchi"
+
+#. module: login_failure_log
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Blocked for a while"
+msgstr "Vaqtincha bloklangan"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__user_agent
+msgid "Browser"
+msgstr "Brauzer"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__date
+msgid "Date"
+msgstr "Sana"
+
+#. module: login_failure_log
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Day"
+msgstr "Kun"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__suggested_user_id
+msgid "Did you mean"
+msgstr "Ehtimol, nazarda tutilgan"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users__display_name
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__display_name
+msgid "Display Name"
+msgstr "Ko'rsatiladigan nom"
+
+#. module: login_failure_log
+#: model_terms:ir.actions.act_window,help:login_failure_log.action_login_failure
+msgid ""
+"Every time someone types a wrong login or password, it appears here with the"
+" reason and the IP address."
+msgstr "Kimdir noto'g'ri login yoki parol kiritganida, urinish shu yerda sababi va IP manzili bilan paydo bo'ladi."
+
+#. module: login_failure_log
+#: model:ir.model,name:login_failure_log.model_res_users_login_failure
+msgid "Failed Log-in"
+msgstr "Muvaffaqiyatsiz kirish"
+
+#. module: login_failure_log
+#: model:ir.actions.server,name:login_failure_log.ir_cron_gc_login_failures_ir_actions_server
+msgid "Failed Log-in Journal: remove old records"
+msgstr "Muvaffaqiyatsiz kirishlar jurnali: eski yozuvlarni o'chirish"
+
+#. module: login_failure_log
+#: model:ir.actions.act_window,name:login_failure_log.action_login_failure
+#: model:ir.ui.menu,name:login_failure_log.menu_login_failure
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_users_form_login_failures
+msgid "Failed Log-ins"
+msgstr "Muvaffaqiyatsiz kirishlar"
+
+#. module: login_failure_log
+#: model:ir.model.fields,help:login_failure_log.field_res_users_login_failure__suggested_user_id
+msgid ""
+"For a login that does not exist: the existing login that looks most like it."
+msgstr "Mavjud bo'lmagan login uchun: unga eng o'xshash mavjud login."
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users__id
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__id
+msgid "ID"
+msgstr "ID"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__ip_address
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "IP address"
+msgstr "IP manzil"
+
+#. module: login_failure_log
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Last 7 days"
+msgstr "Oxirgi 7 kun"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi yangilagan"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi yangilangan sana"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users__login_failure_count
+msgid "Login Failure Count"
+msgstr "Muvaffaqiyatsiz kirishlar"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__login
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Login typed"
+msgstr "Kiritilgan login"
+
+#. module: login_failure_log
+#: model_terms:ir.actions.act_window,help:login_failure_log.action_login_failure
+msgid "No failed log-ins"
+msgstr "Muvaffaqiyatsiz kirishlar yo'q"
+
+#. module: login_failure_log
+#: model:ir.model.fields.selection,name:login_failure_log.selection__res_users_login_failure__reason__unknown_login
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "No such login"
+msgstr "Bunday login yo'q"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__reason
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Reason"
+msgstr "Sabab"
+
+#. module: login_failure_log
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__source
+msgid "Source"
+msgstr "Manba"
+
+#. module: login_failure_log
+#: model:ir.model.fields,help:login_failure_log.field_res_users_login_failure__user_id
+msgid "The user whose login was typed. Empty when no user has this login."
+msgstr "Logini kiritilgan foydalanuvchi. Bunday login hech kimda bo'lmasa, bo'sh."
+
+#. module: login_failure_log
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Today"
+msgstr "Bugun"
+
+#. module: login_failure_log
+#: model:ir.model.fields.selection,name:login_failure_log.selection__res_users_login_failure__reason__cooldown
+msgid "Too many attempts, blocked for a while"
+msgstr "Urinishlar juda ko'p, vaqtincha bloklangan"
+
+#. module: login_failure_log
+#: model:ir.model,name:login_failure_log.model_res_users
+#: model:ir.model.fields,field_description:login_failure_log.field_res_users_login_failure__user_id
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#. module: login_failure_log
+#: model:ir.model.fields.selection,name:login_failure_log.selection__res_users_login_failure__source__web
+msgid "Web"
+msgstr "Veb"
+
+#. module: login_failure_log
+#: model:ir.model.fields.selection,name:login_failure_log.selection__res_users_login_failure__reason__wrong_password
+#: model_terms:ir.ui.view,arch_db:login_failure_log.view_login_failure_search
+msgid "Wrong password"
+msgstr "Noto'g'ri parol"

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_login_failure_list" model="ir.ui.view">
+        <field name="name">res.users.login.failure.list</field>
+        <field name="model">res.users.login.failure</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="login"/>
+                <field name="reason" widget="badge"
+                       decoration-warning="reason == 'wrong_password'"
+                       decoration-info="reason == 'unknown_login'"
+                       decoration-muted="reason == 'archived'"
+                       decoration-danger="reason == 'cooldown'"/>
+                <field name="user_id"/>
+                <field name="suggested_user_id"/>
+                <field name="ip_address"/>
+                <field name="source" optional="hide"/>
+                <field name="user_agent" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_login_failure_search" model="ir.ui.view">
+        <field name="name">res.users.login.failure.search</field>
+        <field name="model">res.users.login.failure</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="login"/>
+                <field name="user_id"/>
+                <field name="ip_address"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('date', '>=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_week" string="Last 7 days"
+                        domain="[('date', '>=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="filter_wrong_password" string="Wrong password" domain="[('reason', '=', 'wrong_password')]"/>
+                <filter name="filter_unknown_login" string="No such login" domain="[('reason', '=', 'unknown_login')]"/>
+                <filter name="filter_archived" string="Archived user" domain="[('reason', '=', 'archived')]"/>
+                <filter name="filter_cooldown" string="Blocked for a while" domain="[('reason', '=', 'cooldown')]"/>
+                <separator/>
+                <filter name="group_login" string="Login typed" context="{'group_by': 'login'}"/>
+                <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="group_reason" string="Reason" context="{'group_by': 'reason'}"/>
+                <filter name="group_ip" string="IP address" context="{'group_by': 'ip_address'}"/>
+                <filter name="group_day" string="Day" context="{'group_by': 'date:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_login_failure" model="ir.actions.act_window">
+        <field name="name">Failed Log-ins</field>
+        <field name="res_model">res.users.login.failure</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_filter_week': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No failed log-ins</p>
+            <p>Every time someone types a wrong login or password, it appears here with the reason and the IP address.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_login_failure" action="action_login_failure"
+              parent="base.menu_users" groups="base.group_system" sequence="51"/>
+</odoo>
