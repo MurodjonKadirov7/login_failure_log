@@ -46,6 +46,7 @@ class ResUsersLoginFailure(models.Model):
 
     @api.model
     def _gc_old_failures(self):
-        days = int(self.env['ir.config_parameter'].sudo().get_param('login_failure_log.retention_days', 90) or 0)
+        # 20: get_param yo'q, turli get_* (base/models/ir_config_parameter.py:108)
+        days = self.env['ir.config_parameter'].sudo().get_int('login_failure_log.retention_days', 90)
         if days > 0:
             self.search([('date', '<', fields.Datetime.now() - timedelta(days=days))]).unlink()

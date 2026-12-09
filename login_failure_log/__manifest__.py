@@ -1,7 +1,7 @@
 # Copyright todoo.uz. License LGPL-3.
 {
     'name': 'Failed Login Log | Login Attempts History with IP and Reason',
-    'version': '19.0.1.0.1',
+    'version': '20.0.1.0.1',
     'category': 'Extra Tools',
     'summary': 'Failed login log: every failed login attempt in a list inside Odoo with the login typed, '
                'the reason (wrong password, no such login, archived user, blocked after too many attempts), '
@@ -33,7 +33,7 @@ Records older than 90 days are removed every night (system parameter
     'images': ['static/description/banner.png'],
     'depends': ['base'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/ir_cron.xml',
         'views/login_failure_views.xml',
         'views/res_users_views.xml',

@@ -23,7 +23,8 @@ class TestLoginFailureLog(TransactionCase):
     def setUp(self):
         super().setUp()
         # The journal writes through its own cursor: keep it inside the test transaction.
-        self.registry_enter_test_mode()
+        # 20: registry_enter_test_mode() yo'q, kontekst menejer (odoo/tests/common.py:1490)
+        self.enterContext(self.registry_test_mode())
 
     def _fail(self, login, password="nope"):
         # Not self.assertRaises: it rolls back a savepoint, journal row included.
@@ -77,7 +78,7 @@ class TestLoginFailureLog(TransactionCase):
         self.Failure._gc_old_failures()
         self.assertFalse(rec.exists())
         self.assertTrue(fresh.exists())
-        self.env['ir.config_parameter'].set_param('login_failure_log.retention_days', 0)
+        self.env['ir.config_parameter'].set_int('login_failure_log.retention_days', 0)
         fresh.date = fields.Datetime.now() - timedelta(days=400)
         self.Failure._gc_old_failures()
         self.assertTrue(fresh.exists())
