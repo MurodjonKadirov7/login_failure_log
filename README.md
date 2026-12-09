@@ -1,6 +1,6 @@
 # Failed Login Log
 
-A free Odoo 19 module: every failed login in a list inside Odoo, with the
+A free Odoo 18 module: every failed login in a list inside Odoo, with the
 login typed, why it failed, the IP address and the browser.
 
 ![Failed Login Log](login_failure_log/static/description/banner.png)
@@ -21,8 +21,8 @@ than 90 days are removed every night (system parameter
 `login_failure_log.retention_days`, 0 keeps everything). The password typed is
 never stored.
 
-- Odoo 19 Community and Enterprise; depends on `base` only.
-- Translations: English, Russian, Uzbek.
+- Odoo 18 Community and Enterprise; depends on `base` only.
+- Translations: English, Russian, Uzbek (Odoo 18 has no Uzbek language until you add it).
 
 ## Installation
 

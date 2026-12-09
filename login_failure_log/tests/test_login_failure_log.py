@@ -23,13 +23,21 @@ class TestLoginFailureLog(TransactionCase):
     def setUp(self):
         super().setUp()
         # The journal writes through its own cursor: keep it inside the test transaction.
-        self.registry_enter_test_mode()
+        # 18: registry_enter_test_mode() yo'q, core base/tests/test_db_cursor.py:130 dagi kabi
+        self.registry.enter_test_mode(self.cr)
+        self.addCleanup(self.registry.leave_test_mode)
+
+    def _authenticate(self, login, password):
+        # 18: authenticate(db, ...) classmethod; test kursori ota kursorni flush qilmaydi
+        # (sql_db.py TestCursor), shuning uchun kutilayotgan yozuvlarni oldin bazaga tushiramiz.
+        self.env.flush_all()
+        return self.env['res.users'].authenticate(
+            self.env.cr.dbname, {'type': 'password', 'login': login, 'password': password}, {'interactive': False})
 
     def _fail(self, login, password="nope"):
         # Not self.assertRaises: it rolls back a savepoint, journal row included.
         try:
-            self.env["res.users"].authenticate(
-                {"type": "password", "login": login, "password": password}, {"interactive": False})
+            self._authenticate(login, password)
         except AccessDenied:
             pass
         else:
@@ -61,8 +69,7 @@ class TestLoginFailureLog(TransactionCase):
         self.assertEqual(rec.user_id, self.archived)
 
     def test_success_not_logged(self):
-        self.env['res.users'].authenticate(
-            {'type': 'password', 'login': 'lfl.ivanov', 'password': 'Correct-Pass-1'}, {'interactive': False})
+        self._authenticate('lfl.ivanov', 'Correct-Pass-1')
         self.assertFalse(self.Failure.search([('login', '=', 'lfl.ivanov')]))
 
     def test_journal_error_does_not_break_login_refusal(self):
